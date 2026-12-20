@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "POS الواجهة النقطية",
+    "welcome": "مرحباً بكم في نظام POS الواجهة النقطية",
+    "total": "المجموع الكلي",
+    "test": {
+      "arabic": "العربية - مرحباً بالعالم",
+      "french": "Français - Bonjour le monde",
+      "english": "English - Hello world"
+    }
+  },
+  "home": {
+    "title": "الصفحة الرئيسية",
+    "search": "ابحث عن المنتج...",
+    "scan": "مسح الباركود"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "submit": "دخول",
+    "pin": "كود الموافقة"
+  },
+  "components": {
+    "language_switcher": {
+      "ar": "العربية",
+      "fr": "Français",
+      "en": "English"
+    }
+  }
+}

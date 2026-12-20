@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "POS Interface",
+    "welcome": "Welcome to the POS system",
+    "total": "Total",
+    "test": {
+      "arabic": "العربية - مرحباً بالعالم",
+      "french": "Français - Bonjour le monde",
+      "english": "English - Hello world"
+    }
+  },
+  "home": {
+    "title": "Home",
+    "search": "Search for product...",
+    "scan": "Scan barcode"
+  },
+  "login": {
+    "title": "Login",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Login",
+    "pin": "PIN Code"
+  },
+  "components": {
+    "language_switcher": {
+      "ar": "العربية",
+      "fr": "Français",
+      "en": "English"
+    }
+  }
+}

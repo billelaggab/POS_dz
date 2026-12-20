@@ -1,0 +1,26 @@
+/* Tailwind CSS v4 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+:root {
+  --font-sans: "Cairo Variable", system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL utilities */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+/* Ensure Latin digits in all contexts */
+* {
+  font-variant-numeric: normal;
+}

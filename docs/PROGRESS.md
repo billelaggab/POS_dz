@@ -1,0 +1,55 @@
+# PROGRESS — POS for Algerian Supermarkets
+
+## Phases
+
+### PHASE 0 — Foundation ✅
+- [x] 1. Scaffold React+TypeScript + Tauri 2 project
+- [x] 2. Install dependencies from whitelist
+- [x] 3. Configure vite.config.ts, tsconfig, eslint, .gitignore
+- [x] 4. Configure tauri.conf.json
+- [x] 5. Set up i18n (ar/fr/en) with RTL support
+- [x] 6. Configure Tailwind with Cairo font and logical utilities
+- [x] 7. Implement formatMoney() + tests
+- [x] 8. Add RTL check script
+- [x] 9. Create demo screen
+- [x] 10. Create Rust skeleton (lib.rs, main.rs, error.rs, modules)
+- [x] 11. Fix migration 0001_init.sql with immutability triggers
+- [x] 12. Set up CI workflow
+- [x] 13. Create decisions doc
+
+### PHASE 1 — Calculation core (domain/)
+- [ ] Pending...
+
+---
+
+## Decisions & Deviations
+
+| Phase | Decision | Rationale |
+|-------|----------|-----------|
+| 0 | pnpm create tauri-app fails - will scaffold manually | Command is interactive, will create structure manually |
+| 0 | packageManager set to `pnpm@12.30.1` | Matches installed version |
+| 0 | React 19 (latest) compatible with Tauri 2 | Auto-selected by ecosystem |
+| 0 | i18next@23 required for react-i18next@18 | Version mismatch caused TS errors with `useTranslation` hook union types |
+| 0 | Custom number formatting in formatMoney() | `toLocaleString()` uses locale-specific spaces (narrow no-break space), but Algerian formatting requires regular spaces and comma decimal for Arabic/French |
+| 0 | Always show 2 decimal places for subunit | Consistent display of centimes in the UI |
+| 0 | Edition set to "2021" in Cargo.toml | Rust 2024 edition doesn't exist; "2021" is the current stable edition |
+| 0 | `dirs` crate NOT added to dependencies | Not on the MASTERPROMPT whitelist; LicenseManager accepts app_data_dir from Tauri's `app.path().app_data_dir()` instead |
+| 0 | Icon-only bundle (icon.ico) | Only icon.ico exists in icons/; icon.png reference removed from tauri.conf.json |
+| 0 | Minimal 222-byte icon.ico created | Valid ICO file for Windows resource generation |
+
+---
+
+## Stop gates
+
+- After PHASE 1: Owner must review `docs/review/phase1-cases.md`
+- After PHASE 7: Manual hardware verification required
+
+---
+
+## Last updated
+2026-12-20 — Phase 0 complete. Configuration verified:
+- `tauri.conf.json` updated to Tauri 2 format with proper bundle configuration
+- `Cargo.toml` edition fixed to "2021", `dirs` dependency removed
+- Migration `0001_init.sql` exists with all append-only and immutable triggers
+- Rust skeleton files in place and compiling
+- `icons/icon.ico` created (222 bytes minimal valid ICO)

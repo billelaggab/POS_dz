@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "composite": true
+  },
+  "include": [
+    "vite.config.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": ["src"]
+}

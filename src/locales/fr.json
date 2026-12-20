@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "POS Interface",
+    "welcome": "Bienvenue dans le système POS",
+    "total": "Total généré",
+    "test": {
+      "arabic": "العربية - مرحباً بالعالم",
+      "french": "Français - Bonjour le monde",
+      "english": "English - Hello world"
+    }
+  },
+  "home": {
+    "title": "Page d'accueil",
+    "search": "Rechercher un produit...",
+    "scan": "Scanner le code-barres"
+  },
+  "login": {
+    "title": "Connexion",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "pin": "Code PIN"
+  },
+  "components": {
+    "language_switcher": {
+      "ar": "العربية",
+      "fr": "Français",
+      "en": "English"
+    }
+  }
+}

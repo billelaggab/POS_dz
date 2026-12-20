@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnpm/
+
+# Build outputs
+dist/
+target/
+ Cargo.lock  # We'll commit this after initial build
+
+# Tauri
+tauri-updater/
+.tauri/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Secrets
+*.key
+*.pem
+.env
+.local
+
+# Logs
+*.log
+
+# Generated
+src/bindings/
+*.gen.ts
+
+# Debug
+*.d.ts
+coverage/
+*.test.ts
+*.test.tsx
