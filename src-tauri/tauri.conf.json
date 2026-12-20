@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tauri.app/schema/tauri.conf.json/2.0",
+  "productName": "POS",
+  "version": "0.1.0",
+  "identifier": "dz.mypos.desktop",
+  "mainBinaryName": "pos",
+  "build": {
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "",
+    "beforeDevCommand": "",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "url": "${devUrl}",
+        "title": "POS - Caisse",
+        "width": 1280,
+        "height": 720,
+        "resizable": true,
+        "fullscreen": false,
+        "minWidth": 800,
+        "minHeight": 600,
+        "decorations": true,
+        "center": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "publisher": "POS Algeria",
+    "category": "Business",
+    "copyright": "",
+    "shortDescription": "POS system for Algerian supermarkets"
+  },
+  "plugins": {}
+}

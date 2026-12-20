@@ -9,10 +9,10 @@ pub async fn login(
     _state: State<'_, AppState>,
     username: String,
     password: String,
-) -> Result<String, AppError> {
+) -> tauri::Result<String> {
     // Validate input
     if username.is_empty() || password.is_empty() {
-        return Err(AppError::Validation);
+        return Err(AppError::Validation.to_response());
     }
 
     // TODO: Implement actual authentication logic
@@ -23,10 +23,7 @@ pub async fn login(
 
 /// Login with PIN (quick switch for manager override)
 #[tauri::command]
-pub async fn login_pin(
-    _state: State<'_, AppState>,
-    _pin: String,
-) -> Result<String, AppError> {
+pub async fn login_pin(_state: State<'_, AppState>, _pin: String) -> tauri::Result<String> {
     // TODO: Implement PIN authentication
     // This is a placeholder for Phase 3
 
@@ -35,21 +32,21 @@ pub async fn login_pin(
 
 /// Logout current user
 #[tauri::command]
-pub async fn logout(_state: State<'_, AppState>) -> Result<(), AppError> {
+pub async fn logout(_state: State<'_, AppState>) -> tauri::Result<()> {
     // TODO: Implement logout
     Ok(())
 }
 
 /// Get current authenticated user
 #[tauri::command]
-pub async fn current_user(_state: State<'_, AppState>) -> Result<String, AppError> {
+pub async fn current_user(_state: State<'_, AppState>) -> tauri::Result<String> {
     // TODO: Implement current user retrieval
     Ok("anonymous".to_string())
 }
 
 /// Get product catalog for search (loaded into frontend memory)
 #[tauri::command]
-pub async fn get_catalog(_state: State<'_, AppState>) -> Result<String, AppError> {
+pub async fn get_catalog(_state: State<'_, AppState>) -> tauri::Result<String> {
     // TODO: Implement catalog export
     Ok("{}".to_string())
 }

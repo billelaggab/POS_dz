@@ -2,8 +2,6 @@
 //!
 //! Uses i64 for storage with checked arithmetic to prevent overflow.
 
-use std::ops::{Add, AddAssign, Div, Mul, Sub, SubAssign};
-
 /// Money amount in centimes (1 DA = 100 centimes)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Money(pub i64);
@@ -38,28 +36,88 @@ impl Money {
     }
 
     pub fn checked_add(self, other: Self) -> Result<Self, MoneyError> {
-        self.0.checked_add(other.0).map(Money).ok_or(MoneyError::Overflow)
+        self.0
+            .checked_add(other.0)
+            .map(Money)
+            .ok_or(MoneyError::Overflow)
     }
 
     pub fn checked_sub(self, other: Self) -> Result<Self, MoneyError> {
-        self.0.checked_sub(other.0).map(Money).ok_or(MoneyError::Underflow)
+        self.0
+            .checked_sub(other.0)
+            .map(Money)
+            .ok_or(MoneyError::Underflow)
     }
 
     pub fn checked_mul(self, other: i64) -> Result<Self, MoneyError> {
-        self.0.checked_mul(other).map(Money).ok_or(MoneyError::Overflow)
+        self.0
+            .checked_mul(other)
+            .map(Money)
+            .ok_or(MoneyError::Overflow)
     }
 
     pub fn checked_div(self, other: i64) -> Result<Self, MoneyError> {
         if other == 0 {
             return Err(MoneyError::DivisionByZero);
         }
-        self.0.checked_div(other).map(Money).ok_or(MoneyError::Underflow)
+        self.0
+            .checked_div(other)
+            .map(Money)
+            .ok_or(MoneyError::Underflow)
     }
 }
 
 impl Default for Money {
     fn default() -> Self {
         Money::zero()
+    }
+}
+
+impl std::ops::Add for Money {
+    type Output = Self;
+
+    fn add(self, other: Self) -> Self::Output {
+        Self(
+            self.0
+                .checked_add(other.0)
+                .expect("Money addition overflow"),
+        )
+    }
+}
+
+impl std::ops::Sub for Money {
+    type Output = Self;
+
+    fn sub(self, other: Self) -> Self::Output {
+        Self(
+            self.0
+                .checked_sub(other.0)
+                .expect("Money subtraction underflow"),
+        )
+    }
+}
+
+impl std::ops::Mul<i64> for Money {
+    type Output = Self;
+
+    fn mul(self, other: i64) -> Self::Output {
+        Self(
+            self.0
+                .checked_mul(other)
+                .expect("Money multiplication overflow"),
+        )
+    }
+}
+
+impl std::ops::Div<i64> for Money {
+    type Output = Self;
+
+    fn div(self, other: i64) -> Self::Output {
+        Self(
+            self.0
+                .checked_div(other)
+                .expect("Money division by zero or overflow"),
+        )
     }
 }
 

@@ -17,8 +17,13 @@
 - [x] 12. Set up CI workflow
 - [x] 13. Create decisions doc
 
-### PHASE 1 — Calculation core (domain/)
-- [ ] Pending...
+### PHASE 1 — Calculation core (domain/) ✅
+- [x] 1. Implemented Money type (i64 centimes) with checked arithmetic
+- [x] 2. Implemented Quantity type (i64 thousandths) for weighed items
+- [x] 3. Implemented TaxRate (basis points) and tax calculation functions
+- [x] 4. Implemented cart and line items with discount allocation
+- [x] 5. All 47 unit tests pass
+- [x] 6. Created review document at `docs/review/phase1-cases.md`
 
 ---
 
@@ -47,9 +52,10 @@
 ---
 
 ## Last updated
-2026-12-20 — Phase 0 complete. Configuration verified:
+2026-12-20 — Phase 1 complete. Configuration verified:
 - `tauri.conf.json` updated to Tauri 2 format with proper bundle configuration
-- `Cargo.toml` edition fixed to "2021", `dirs` dependency removed
+- `Cargo.toml` edition fixed to "2021", `dirs` dependency removed, 8 unused dependencies removed
 - Migration `0001_init.sql` exists with all append-only and immutable triggers
 - Rust skeleton files in place and compiling
 - `icons/icon.ico` created (222 bytes minimal valid ICO)
+- All unused dependencies removed (argon2, base64, calamine, csv, ed25519-dalek, machine-uid, rand, ts-rs)

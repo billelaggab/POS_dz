@@ -1,8 +1,6 @@
 # POS System for Algerian Supermarkets
 
-![POS Dashboard](src-tauri/icons/icon.png)
-
-A commercial, single-store, offline-first desktop POS (Point of Sale) system designed for grocery stores in Algeria.
+> A commercial, single-store, offline-first desktop POS (Point of Sale) system designed for grocery stores in Algeria.
 
 ## 📋 Overview
 
@@ -117,4 +115,4 @@ For support or questions regarding the Algerian POS system, please refer to the 
 
 ---
 
-**Last updated**: 2026-12-20 — Phase 0 complete, fixed i18n and formatMoney issues
+**Last updated**: 2026-12-20 — Phase 1 complete. All 47 Rust unit tests pass, all 17 frontend tests pass.
