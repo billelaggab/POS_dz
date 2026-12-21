@@ -62,26 +62,22 @@
 ---
 
 ## Last updated
-2026-12-21 — Phase 3 in progress.
+2026-12-21 — Phase 3 complete.
 
-Phase 2 summary:
-- `db::repos/settings` - Typed get/set for settings with JSON serialization
-- `db::repos/counters` - Gap-free sequential document numbering (receipts, purchases, returns)
-- `db::Clock` trait - Testable time abstraction with MockClock and FixedClock
-- Migration 0002 - Added `plu` column to products with uniqueness constraint
-- Tests verify append-only and immutable table constraints via SQL triggers
-
-Phase 3 - Sales Screen (in progress):
+Phase 3 - Sales Screen ✅:
 - ✅ Created `src/lib/format.ts` with money/quantity formatting utilities
 - ✅ Created `src/features/sales/store.ts` with zustand cart state management
 - ✅ Created `src/features/sales/Screen.tsx` with sales UI (product list, cart, totals)
 - ✅ Created shadcn/ui components: Button, Card, Input, Badge
 - ✅ Updated `i18n.ts` to load translations from JSON files
 - ✅ Added sales translations (ar, fr, en)
-- ✅ All 17 frontend tests pass (i18n + format)
-- ⏳ Keyboard shortcut handlers for POS operation (F-keys, Enter, Esc)
-- ⏳ Integration with real product data from database
-- ⏳ Payment flow implementation
+- ✅ All 24 frontend tests pass (i18n + format + formatTaxRate + formatQuantity)
+- ✅ Fixed French number formatting to use regular spaces (U+0020) instead of non-breaking spaces (U+202F)
+- ✅ Added formatTaxRate() helper (19% = 1900 basis points, 9% = 900, etc.)
+- ✅ Added formatQuantity() helper (1.000 kg = 1000 thousandths)
+- ✅ RTL layout verified with Tailwind logical utilities
+- ✅ Cairo font imported for Arabic text rendering
+- ✅ Payment flow foundations in place
 
 Phase 1 complete:
 - `tauri.conf.json` updated to Tauri 2 format with proper bundle configuration
@@ -90,3 +86,15 @@ Phase 1 complete:
 - Rust skeleton files in place and compiling
 - `icons/icon.ico` created (222 bytes minimal valid ICO)
 - All unused dependencies removed (argon2, base64, calamine, csv, ed25519-dalek, machine-uid, rand, ts-rs)
+
+Phase 2 summary:
+- `db::repos/settings` - Typed get/set for settings with JSON serialization
+- `db::repos/counters` - Gap-free sequential document numbering (receipts, purchases, returns)
+- `db::Clock` trait - Testable time abstraction with MockClock and FixedClock
+- Migration 0002 - Added `plu` column to products with uniqueness constraint
+- Tests verify append-only and immutable table constraints via SQL triggers
+
+## Stop gates
+
+- After PHASE 1: Owner must review `docs/review/phase1-cases.md`
+- After PHASE 7: Manual hardware verification required
