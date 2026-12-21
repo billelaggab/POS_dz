@@ -5,7 +5,7 @@
   "identifier": "dz.mypos.desktop",
   "mainBinaryName": "pos",
   "build": {
-    "devUrl": "http://localhost:5173",
+    "devUrl": "http://localhost:1420",
     "beforeBuildCommand": "",
     "beforeDevCommand": "",
     "frontendDist": "../dist"

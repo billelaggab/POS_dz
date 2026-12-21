@@ -27,5 +27,18 @@
       "fr": "Français",
       "en": "English"
     }
+  },
+  "sales": {
+    "title": "Vente",
+    "scanBarcode": "Scanner le code-barres",
+    "searchProducts": "Rechercher un produit...",
+    "noProducts": "Aucun produit",
+    "cart": "Panier",
+    "emptyCart": "Panier vide",
+    "subtotal": "Sous-total",
+    "tax": "Taxe",
+    "total": "Total",
+    "payCash": "Paiement cash",
+    "payCard": "Paiement par carte"
   }
 }

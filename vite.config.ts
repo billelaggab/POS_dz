@@ -26,6 +26,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
+      input: './src/main.tsx',
       output: {
         // Keep files small, avoid single large bundles
         manualChunks: {

@@ -53,5 +53,4 @@ strip = true
 lto = true
 
 [profile.dev]
-panic = "abort"
 incremental = true

@@ -27,5 +27,18 @@
       "fr": "Français",
       "en": "English"
     }
+  },
+  "sales": {
+    "title": "Sales",
+    "scanBarcode": "Scan Barcode",
+    "searchProducts": "Search for product...",
+    "noProducts": "No products",
+    "cart": "Cart",
+    "emptyCart": "Empty cart",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "total": "Total",
+    "payCash": "Cash Payment",
+    "payCard": "Card Payment"
   }
 }

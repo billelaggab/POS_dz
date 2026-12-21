@@ -27,5 +27,18 @@
       "fr": "Français",
       "en": "English"
     }
+  },
+  "sales": {
+    "title": "البيع",
+    "scanBarcode": "مسح الباركود",
+    "searchProducts": "ابحث عن منتج...",
+    "noProducts": "لا توجد منتجات",
+    "cart": "السلة",
+    "emptyCart": "سلة فارغة",
+    "subtotal": "المجمو الفرعي",
+    "tax": "الضريبة",
+    "total": "الإجمالي",
+    "payCash": "دفع نقدي",
+    "payCard": "دفع ببطاقة"
   }
 }

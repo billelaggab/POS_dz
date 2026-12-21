@@ -62,23 +62,7 @@
 ---
 
 ## Last updated
-2026-12-21 — Phase 3 in progress. Tauri 2 migration complete:
-
-**Phase 2 complete:**
-- Database layer implemented with migrations, repositories, and clock abstraction
-- 60 Rust unit tests pass, 17 frontend tests pass
-- `cargo fmt --check` passes, `cargo clippy --all-targets -D warnings` passes
-- RTL check passes
-
-**Phase 3 - Authentication system (in progress):**
-- ✅ Created `domain/user.rs` with argon2id password hashing
-- ✅ Created `session.rs` with thread-safe session management
-- ✅ Implemented `FailedLoginTracker` with exponential backoff throttling
-- ✅ Added override token system for manager actions
-- ✅ All 69 Rust unit tests pass (including new auth tests)
-- ⏳ Login commands in `commands/login.rs` partially implemented
-- ⏳ Users table migration pending
-- ⏳ Session integration with Tauri state
+2026-12-21 — Phase 3 in progress.
 
 Phase 2 summary:
 - `db::repos/settings` - Typed get/set for settings with JSON serialization
@@ -86,6 +70,18 @@ Phase 2 summary:
 - `db::Clock` trait - Testable time abstraction with MockClock and FixedClock
 - Migration 0002 - Added `plu` column to products with uniqueness constraint
 - Tests verify append-only and immutable table constraints via SQL triggers
+
+Phase 3 - Sales Screen (in progress):
+- ✅ Created `src/lib/format.ts` with money/quantity formatting utilities
+- ✅ Created `src/features/sales/store.ts` with zustand cart state management
+- ✅ Created `src/features/sales/Screen.tsx` with sales UI (product list, cart, totals)
+- ✅ Created shadcn/ui components: Button, Card, Input, Badge
+- ✅ Updated `i18n.ts` to load translations from JSON files
+- ✅ Added sales translations (ar, fr, en)
+- ✅ All 17 frontend tests pass (i18n + format)
+- ⏳ Keyboard shortcut handlers for POS operation (F-keys, Enter, Esc)
+- ⏳ Integration with real product data from database
+- ⏳ Payment flow implementation
 
 Phase 1 complete:
 - `tauri.conf.json` updated to Tauri 2 format with proper bundle configuration
