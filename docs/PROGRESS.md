@@ -62,11 +62,23 @@
 ---
 
 ## Last updated
-2026-12-21 — Phase 2 complete. All Phase 2 tasks finished:
+2026-12-21 — Phase 3 in progress. Tauri 2 migration complete:
+
+**Phase 2 complete:**
 - Database layer implemented with migrations, repositories, and clock abstraction
 - 60 Rust unit tests pass, 17 frontend tests pass
 - `cargo fmt --check` passes, `cargo clippy --all-targets -D warnings` passes
 - RTL check passes
+
+**Phase 3 - Authentication system (in progress):**
+- ✅ Created `domain/user.rs` with argon2id password hashing
+- ✅ Created `session.rs` with thread-safe session management
+- ✅ Implemented `FailedLoginTracker` with exponential backoff throttling
+- ✅ Added override token system for manager actions
+- ✅ All 69 Rust unit tests pass (including new auth tests)
+- ⏳ Login commands in `commands/login.rs` partially implemented
+- ⏳ Users table migration pending
+- ⏳ Session integration with Tauri state
 
 Phase 2 summary:
 - `db::repos/settings` - Typed get/set for settings with JSON serialization
