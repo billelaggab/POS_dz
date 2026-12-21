@@ -36,6 +36,7 @@
     "cart": "Cart",
     "emptyCart": "Empty cart",
     "subtotal": "Subtotal",
+    "removeItem": "Remove",
     "tax": "Tax",
     "total": "Total",
     "payCash": "Cash Payment",

@@ -28,7 +28,7 @@ const mockProducts: Product[] = [
 ];
 
 export function SalesScreen(): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { items, addItem, getTotal, getTotalWithTax, getTaxTotal, removeItem } = useCartStore();
   const [searchTerm, setSearchTerm] = useState('');
   
@@ -50,7 +50,7 @@ export function SalesScreen(): React.ReactElement {
   }, [addItem]);
   
   const handleScanBarcode = useCallback((): void => {
-    const barcode = prompt(t('scanBarcode', 'مسح الباركود') as string);
+    const barcode = prompt(t('sales.scanBarcode'));
     if (barcode) {
       const product = mockProducts.find(p => p.barCode === barcode);
       if (product) {
@@ -106,14 +106,14 @@ export function SalesScreen(): React.ReactElement {
       <div className="flex-1 flex flex-col">
         {/* Header */}
         <header className="flex justify-between items-center p-4 border-b bg-card">
-          <h1 className="text-xl font-bold" dir="rtl">{t('title', 'البيع')}</h1>
+          <h1 className="text-xl font-bold">{t('sales.title', 'البيع')}</h1>
           <div className="flex gap-2">
             <Button 
               variant="outline" 
               size="sm"
-              onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => e.key === 'Enter' && handleScanBarcode()}
+              onClick={handleScanBarcode}
             >
-              {t('scanBarcode', 'مسح الباركود')}
+              {t('sales.scanBarcode', 'مسح الباركود')}
             </Button>
           </div>
         </header>
@@ -122,42 +122,39 @@ export function SalesScreen(): React.ReactElement {
         <div className="p-4 border-b">
           <Input
             type="text"
-            placeholder={t('searchProducts', 'ابحث عن منتج...') as string}
+            placeholder={t('sales.searchProducts', 'ابحث عن منتج...') as string}
             value={searchTerm}
             onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => e.key === 'Escape' && setSearchTerm('')}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="text-end"
           />
         </div>
         
         {/* Products Grid */}
-        <div className="flex-1 overflow-y-auto p-4 grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="flex-1 overflow-y-auto p-4 grid grid-cols-2 md:grid-cols-3 gap-4 content-start auto-rows-min">
           {filteredProducts.length === 0 ? (
             <div className="col-span-full text-center py-8 text-muted-foreground">
-              {t('noProducts', 'لا توجد منتجات')}
+              {t('sales.noProducts', 'لا توجد منتجات')}
             </div>
           ) : (
             filteredProducts.map((product) => (
               <Card 
                 key={product.id} 
-                className="cursor-pointer hover:shadow-md transition-shadow"
+                className="cursor-pointer hover:shadow-md active:scale-[0.99] transition-all min-h-28 flex flex-col"
                 onClick={() => handleAddProduct(product)}
               >
-                <CardContent className="p-4">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-medium" dir="rtl">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {product.unitName}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatMoney(product.sellingPrice)} / {product.unitName}
-                      </p>
-                    </div>
-                    <Badge variant={product.taxRate > 0 ? 'default' : 'outline'}>
-                        {formatTaxRate(product.taxRate)}
-                      </Badge>
+                <CardContent className="p-3 flex-1 flex flex-col">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-medium leading-tight line-clamp-2">
+                      <bdi>{product.name}</bdi>
+                    </h3>
+                    <Badge variant={product.taxRate > 0 ? 'default' : 'outline'} className="shrink-0">
+                      {formatTaxRate(product.taxRate)}
+                    </Badge>
                   </div>
+                  <p className="mt-auto pt-2 text-sm font-semibold">
+                    {formatMoney(product.sellingPrice, i18n.language)}
+                    <span className="text-muted-foreground font-normal"> / <bdi>{product.unitName}</bdi></span>
+                  </p>
                 </CardContent>
               </Card>
             ))
@@ -169,12 +166,17 @@ export function SalesScreen(): React.ReactElement {
       <div className="w-full md:w-96 flex flex-col border-l">
         <Card className="flex-1 flex flex-col">
           <CardHeader>
-            <CardTitle>{t('cart', 'السلة')}</CardTitle>
+            <CardTitle className="flex items-center justify-between">
+              <span>{t('sales.cart', 'السلة')}</span>
+              {items.length > 0 && (
+                <Badge variant="secondary">{items.length}</Badge>
+              )}
+            </CardTitle>
           </CardHeader>
           <CardContent className="flex-1 overflow-y-auto">
             {items.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
-                {t('emptyCart', 'سلة فارغة')}
+                {t('sales.emptyCart', 'سلة فارغة')}
               </div>
             ) : (
               <div className="space-y-3">
@@ -182,15 +184,24 @@ export function SalesScreen(): React.ReactElement {
                   <div key={item.productId} className="border rounded-lg p-3">
                     <div className="flex justify-between items-start">
                       <div className="flex-1 min-w-0">
-                        <p className="font-medium" dir="rtl">{item.name}</p>
+                        <p className="font-medium truncate">
+                          <bdi>{item.name}</bdi>
+                        </p>
                         <p className="text-sm text-muted-foreground">
-                          {formatQuantity(item.quantity)} {item.unitName} × {formatMoney(item.unitPrice)}
+                          {formatQuantity(item.quantity)} <bdi>{item.unitName}</bdi> × {formatMoney(item.unitPrice, i18n.language)}
+                        </p>
+                        <p className="text-sm font-semibold mt-1">
+                          {formatMoney(item.total, i18n.language)}
                         </p>
                       </div>
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => removeItem(item.productId)}
+                        aria-label={t('sales.removeItem', 'حذف')}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeItem(item.productId);
+                        }}
                       >
                         ✕
                       </Button>
@@ -204,16 +215,16 @@ export function SalesScreen(): React.ReactElement {
           {/* Totals */}
           <div className="border-t p-4 space-y-2">
             <div className="flex justify-between">
-              <span>{t('subtotal', 'المجمو الفرعي')}</span>
-              <span>{formatMoney(getTotal())}</span>
+              <span>{t('sales.subtotal', 'المجموع الفرعي')}</span>
+              <span>{formatMoney(getTotal(), i18n.language)}</span>
             </div>
             <div className="flex justify-between">
-              <span>{t('tax', 'الضريبة')}</span>
-              <span>{formatMoney(getTaxTotal())}</span>
+              <span>{t('sales.tax', 'الضريبة')}</span>
+              <span>{formatMoney(getTaxTotal(), i18n.language)}</span>
             </div>
             <div className="flex justify-between font-bold text-lg border-t pt-2">
-              <span>{t('total', 'الإجمالي')}</span>
-              <span>{formatMoney(getTotalWithTax())}</span>
+              <span>{t('sales.total', 'الإجمالي')}</span>
+              <span>{formatMoney(getTotalWithTax(), i18n.language)}</span>
             </div>
           </div>
           
@@ -223,11 +234,17 @@ export function SalesScreen(): React.ReactElement {
               className="w-full" 
               size="lg"
               data-cash-payment
+              disabled={items.length === 0}
             >
-              {t('payCash', 'دفع نقدي')}
+              {t('sales.payCash', 'دفع نقدي')}
             </Button>
-            <Button variant="outline" className="w-full" data-card-payment>
-              {t('payCard', 'دفع ببطاقة')}
+            <Button 
+              variant="outline" 
+              className="w-full" 
+              data-card-payment
+              disabled={items.length === 0}
+            >
+              {t('sales.payCard', 'دفع ببطاقة')}
             </Button>
           </div>
         </Card>

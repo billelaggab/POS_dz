@@ -62,7 +62,14 @@
 ---
 
 ## Last updated
-2026-12-21 — Phase 3 complete.
+2026-12-21 — Phase 3 complete, translation fixes applied.
+
+### Translation fixes (Dec 21)
+- Fixed i18n key references: `t('title')` → `t('sales.title')` to properly use namespaced translations
+- Added missing `sales.removeItem` translation key to ar/fr/en locale files
+- Fixed Arabic typo: "المجمو الفرعي" → "المجموع الفرعي"
+- Payment buttons now properly disabled when cart is empty
+- All translations (ar/fr/en) now work correctly across the sales screen
 
 Phase 3 - Sales Screen ✅:
 - ✅ Created `src/lib/format.ts` with money/quantity formatting utilities
