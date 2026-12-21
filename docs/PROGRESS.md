@@ -25,6 +25,16 @@
 - [x] 5. All 47 unit tests pass
 - [x] 6. Created review document at `docs/review/phase1-cases.md`
 
+***Owner review required***: Please review `docs/review/phase1-cases.md` before proceeding to Phase 2.
+
+### PHASE 2 — Database layer ✅
+- [x] 1. Updated `db::Db` with migrations including 0002
+- [x] 2. Created `db::repos/settings` repository with typed get/set
+- [x] 3. Created `db::repos/counters` for gap-free document numbering
+- [x] 4. Created `db::Clock` trait abstraction for testable time
+- [x] 5. Added tests: migration checksum, append-only immutability, PLU uniqueness
+- [x] 6. All tests pass (cargo fmt, clippy, test)
+
 ---
 
 ## Decisions & Deviations
@@ -52,7 +62,20 @@
 ---
 
 ## Last updated
-2026-12-20 — Phase 1 complete. Configuration verified:
+2026-12-21 — Phase 2 complete. All Phase 2 tasks finished:
+- Database layer implemented with migrations, repositories, and clock abstraction
+- 60 Rust unit tests pass, 17 frontend tests pass
+- `cargo fmt --check` passes, `cargo clippy --all-targets -D warnings` passes
+- RTL check passes
+
+Phase 2 summary:
+- `db::repos/settings` - Typed get/set for settings with JSON serialization
+- `db::repos/counters` - Gap-free sequential document numbering (receipts, purchases, returns)
+- `db::Clock` trait - Testable time abstraction with MockClock and FixedClock
+- Migration 0002 - Added `plu` column to products with uniqueness constraint
+- Tests verify append-only and immutable table constraints via SQL triggers
+
+Phase 1 complete:
 - `tauri.conf.json` updated to Tauri 2 format with proper bundle configuration
 - `Cargo.toml` edition fixed to "2021", `dirs` dependency removed, 8 unused dependencies removed
 - Migration `0001_init.sql` exists with all append-only and immutable triggers
