@@ -131,3 +131,9 @@ impl From<AppError> for tauri::Error {
         err.to_response()
     }
 }
+
+impl From<rusqlite::Error> for AppError {
+    fn from(e: rusqlite::Error) -> Self {
+        AppError::Db(e.to_string())
+    }
+}

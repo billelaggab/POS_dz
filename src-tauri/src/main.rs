@@ -43,7 +43,6 @@ fn main() {
             commands::login_pin,
             commands::logout,
             commands::current_user,
-            commands::get_catalog,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

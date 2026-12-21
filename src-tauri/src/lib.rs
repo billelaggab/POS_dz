@@ -14,10 +14,12 @@ pub mod error;
 pub mod hardware;
 pub mod license;
 pub mod printing;
+pub mod session;
 
 use std::sync::{Arc, Mutex};
 
 use crate::license::LicenseManager;
+use crate::session::SessionManager;
 
 pub use error::AppError;
 
@@ -26,6 +28,7 @@ pub struct AppState {
     pub db: Arc<Mutex<db::Db>>,
     pub license: Arc<Mutex<license::LicenseManager>>,
     pub hardware: Arc<Mutex<hardware::HardwareManager>>,
+    pub session: SessionManager,
 }
 
 impl AppState {
@@ -41,6 +44,7 @@ impl AppState {
             db: Arc::new(Mutex::new(db)),
             license: Arc::new(Mutex::new(license_mgr)),
             hardware: Arc::new(Mutex::new(hardware_mgr)),
+            session: SessionManager::new(),
         }
     }
 
@@ -54,6 +58,7 @@ impl AppState {
             db: Arc::new(Mutex::new(db)),
             license: Arc::new(Mutex::new(license)),
             hardware: Arc::new(Mutex::new(hardware)),
+            session: SessionManager::new(),
         }
     }
 }

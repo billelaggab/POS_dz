@@ -5,6 +5,8 @@
 
 use std::fmt;
 
+use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ValueRef};
+
 /// User roles in the system
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Role {
@@ -20,6 +22,39 @@ impl fmt::Display for Role {
             Role::Cashier => write!(f, "cashier"),
             Role::Manager => write!(f, "manager"),
             Role::Admin => write!(f, "admin"),
+        }
+    }
+}
+
+impl std::str::FromStr for Role {
+    type Err = String;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "cashier" => Ok(Role::Cashier),
+            "manager" => Ok(Role::Manager),
+            "admin" => Ok(Role::Admin),
+            _ => Err(format!("Unknown role: {}", s)),
+        }
+    }
+}
+
+impl Role {
+    /// Check if role can perform action with manager override
+    pub fn can_override(&self) -> bool {
+        matches!(self, Role::Manager | Role::Admin)
+    }
+}
+
+impl FromSql for Role {
+    fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {
+        match value {
+            ValueRef::Text(t) => {
+                let s = std::str::from_utf8(t).map_err(|_| FromSqlError::InvalidType)?;
+                s.parse()
+                    .map_err(|e| FromSqlError::Other(format!("Invalid role: {}", e).into()))
+            }
+            _ => Err(FromSqlError::InvalidType),
         }
     }
 }
@@ -85,7 +120,7 @@ pub fn has_permission(role: Role, permission: Permission) -> bool {
 
 /// Check if role can perform action with manager override
 /// Returns true if role is manager/admin, otherwise false
-pub fn can_override(role: Role) -> bool {
+pub fn can_override_role(role: Role) -> bool {
     matches!(role, Role::Manager | Role::Admin)
 }
 
@@ -151,5 +186,12 @@ mod tests {
         assert!(has_permission(Role::Admin, Permission::ManageUsers));
         assert!(has_permission(Role::Admin, Permission::ActivateLicense));
         assert!(has_permission(Role::Admin, Permission::ProcessSale));
+    }
+
+    #[test]
+    fn test_role_can_override() {
+        assert!(!Role::Cashier.can_override());
+        assert!(Role::Manager.can_override());
+        assert!(Role::Admin.can_override());
     }
 }

@@ -26,6 +26,7 @@ rusqlite_migration = "2.5.0"
 uuid = { version = "1.11.0", features = ["v7"] }
 chrono = { version = "0.4.41", features = ["clock", "std", "serde"] }
 windows = { version = "0.62.2", optional = true, features = ["Win32", "Win32_Storage", "Win32_Storage_FileSystem", "Win32_System", "Win32_System_SystemServices"] }
+argon2 = { version = "0.6.0", features = ["kdf"] }
 proptest = { version = "1.5.0", optional = true }
 tempfile = { version = "3.17.1", optional = true }
 anyhow = "1.0.97"
